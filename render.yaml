@@ -1,0 +1,60 @@
+databases:
+  - name: githurai-primary-db
+    databaseName: githurai_primary
+    user: githurai_primary_user
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: githurai-primary-school
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: githurai-primary-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: COOKIE_NAME
+        value: gps_token
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: APP_ENV
+        value: production
+      # This school's details. They only seed the site: once the head teacher saves
+      # "School Profile" in the portal, the saved values take over. Change these (or just use
+      # the portal) when deploying a copy for a different school.
+      - key: SCHOOL_NAME
+        value: Githurai Primary School
+      - key: SCHOOL_SHORT_NAME
+        value: Githurai Primary
+      - key: SCHOOL_MOTTO
+        value: Msingi Bora, Mustakabali Bora
+      - key: SCHOOL_LOCALITY
+        value: Githurai
+      - key: SCHOOL_LOCATION
+        value: Githurai, Nairobi County
+      - key: SCHOOL_ADDRESS
+        value: Githurai 44, Kahawa Ward, Nairobi County
+      - key: SCHOOL_EMAIL
+        value: info@githuraiprimary.ac.ke
+      - key: SCHOOL_PHONE
+        value: "+254 700 000 000"
+      - key: AUTO_MIGRATE
+        value: "true"
+      - key: APP_URL
+        sync: false
+        # Fill this in after your first deploy: copy the https://....onrender.com URL Render
+        # assigns this service and paste it here, then save (Render will redeploy automatically).
+        # Not required for the app to work day-to-day — it only matters for cross-origin API
+        # access, which this project doesn't need since the frontend is served from the same
+        # service — but it's worth setting correctly.

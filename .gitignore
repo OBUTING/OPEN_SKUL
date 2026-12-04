@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Environment secrets — never commit real credentials
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test artifacts
+coverage/
+
+# Real learner / parent data (birth certificate numbers, parent ID numbers, phones, one-time
+# passwords) must never be pushed to GitHub. Keep spreadsheets for the importer in backend/data/.
+backend/data/*
+!backend/data/.gitkeep
+*-parent-logins.csv
+*-skipped-rows.csv
+
+node_modules/
+.env

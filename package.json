@@ -1,0 +1,14 @@
+{
+  "name": "githurai-primary-school",
+  "private": true,
+  "description": "Convenience wrapper: every command forwards to ./backend, so it also works if you run it from this folder.",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "postinstall": "npm --prefix backend install",
+    "start": "npm --prefix backend start",
+    "migrate": "npm --prefix backend run migrate",
+    "seed": "npm --prefix backend run seed",
+    "test": "npm --prefix backend test",
+    "import:students": "npm --prefix backend run import:students --"
+  }
+}

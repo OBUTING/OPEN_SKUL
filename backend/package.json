@@ -1,0 +1,37 @@
+{
+  "name": "githurai-primary-school-backend",
+  "version": "0.1.0",
+  "description": "API and school-management backend for Githurai Primary School",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "seed:finance-demo": "node scripts/seed-finance-demo.js",
+    "test": "jest --runInBand",
+    "import:students": "node scripts/import-students.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.10.1",
+    "pdfkit": "^0.15.0",
+    "pg": "^8.12.0",
+    "write-excel-file": "^4.1.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.4",
+    "supertest": "^7.0.0"
+  }
+}

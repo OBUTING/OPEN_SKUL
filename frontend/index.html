@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-school-title="{name}">School</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/theme.css">
+<style>
+  .page-section{display:none;}
+  .page-section.active-page{display:block;}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="topbar">
+    <div class="tb-links">
+      <a data-school-href="tel:{phone}" data-school-show="phone" hidden>📞 <span data-school="phone"></span></a>
+      <a data-school-href="mailto:{email}" data-school-show="email" hidden>✉ <span data-school="email"></span></a>
+    </div>
+    <div class="tb-links">
+      <span data-school="location" data-school-show="location" hidden></span>
+    </div>
+  </div>
+  <nav class="mainnav">
+    <a href="#home" class="brand">
+      <span class="brand-mark" data-school="initials">S</span>
+      <span class="brand-text"><b data-school="name">Your School Name</b><span data-school="motto" data-school-show="motto" hidden></span></span>
+    </a>
+    <ul class="navlinks">
+      <li><a href="#home" class="active-nav">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#academics">Academics</a></li>
+      <li><a href="#fees">Fee Structure</a></li>
+      <li><a href="#admissions">Admissions</a></li>
+      <li><a href="#news">News &amp; Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn ghost small">Portal Login</a>
+      <a href="#admissions" class="btn sun small">Apply Now</a>
+      <button class="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero page-section active-page">
+  <div class="container">
+    <div>
+      <span class="eyebrow" style="color:var(--sun)">Welcome to <span data-school="name">our school</span></span>
+      <h1>Every learner grounded, every learner growing.</h1>
+      <p class="lead">A CBC-aligned primary school<span data-school-show="location" hidden> in <span data-school="location"></span></span>, committed to strong foundations in literacy, numeracy and character — and to keeping parents close to every step of that journey.</p>
+      <div class="hero-actions">
+        <a href="#admissions" class="btn sun">Start an Application</a>
+        <a href="login.html" class="btn ghost" style="border-color:var(--sun-soft);color:var(--sun-soft)">Parent / Teacher / Admin Login</a>
+      </div>
+      <div class="ticker">
+        <span class="dot"></span>
+        <span>Notice: Term 2 mid-term exams begin 8 Sept · PTA meeting 12 Sept, 2:00 PM · Sports Day 19 Sept</span>
+      </div>
+    </div>
+    <div class="copybook" style="background:var(--paper)">
+      <span class="eyebrow">From the Head Teacher's desk</span>
+      <p style="font-style:italic;margin-top:8px;">"We believe every child who walks through our gate carries potential worth protecting. Our work is to nurture it — patiently, rigorously, and together with you as parents."</p>
+      <p style="font-family:var(--display);font-weight:600;margin-bottom:0;">— Mrs. Grace Wanjiru, Head Teacher</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">School Highlights</span>
+    <h2>A snapshot of our school</h2>
+    <div class="grid grid-4" style="margin-top:24px;">
+      <div class="copybook"><span class="num">842</span><span class="label">Learners enrolled</span></div>
+      <div class="copybook"><span class="num">38</span><span class="label">Teaching staff</span></div>
+      <div class="copybook"><span class="num">96%</span><span class="label">2025 KPSEA transition rate</span></div>
+      <div class="copybook"><span class="num">14</span><span class="label">Clubs &amp; co-curricular activities</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <span class="eyebrow">Motto, Vision &amp; Values</span>
+    <h2>What guides us</h2>
+    <div class="grid grid-3" style="margin-top:24px;">
+      <div class="card">
+        <h3>Motto</h3>
+        <p style="font-family:var(--display);font-weight:600;color:var(--forest)" data-school-show="motto" hidden>“<span data-school="motto"></span>”</p>
+      </div>
+      <div class="card">
+        <h3>Vision</h3>
+        <p>To be a centre of academic excellence and holistic development, nurturing learners who are confident, disciplined, and ready to shape their communities.</p>
+      </div>
+      <div class="card">
+        <h3>Mission</h3>
+        <p>To provide quality, learner-centred education in a safe and supportive environment, in close partnership with parents and the wider <span data-school="locality" data-school-fallback="local">local</span> community.</p>
+      </div>
+    </div>
+    <div class="grid grid-4" style="margin-top:20px;">
+      <div class="card"><span class="tag">Value</span><h4 style="margin:0">Integrity</h4></div>
+      <div class="card"><span class="tag">Value</span><h4 style="margin:0">Respect</h4></div>
+      <div class="card"><span class="tag">Value</span><h4 style="margin:0">Diligence</h4></div>
+      <div class="card"><span class="tag">Value</span><h4 style="margin:0">Community</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">Announcements &amp; Upcoming Events</span>
+    <h2>News from the school</h2>
+    <div class="grid grid-3" style="margin-top:24px;">
+      <div class="copybook">
+        <span class="eyebrow">Announcement</span>
+        <h3>Mid-Term Exams — Term 2</h3>
+        <p>Mid-term assessments for all classes run from 8–10 September. Timetables have been shared with class teachers.</p>
+      </div>
+      <div class="copybook">
+        <span class="eyebrow">Event · 19 Sept</span>
+        <h3>Annual Sports Day</h3>
+        <p>Parents and guardians are welcome from 8:00 AM at the school field. Refreshments available at the PTA tent.</p>
+      </div>
+      <div class="copybook">
+        <span class="eyebrow">Event · 12 Sept</span>
+        <h3>PTA General Meeting</h3>
+        <p>2:00 PM in the school hall. Agenda includes the Term 2 fee structure review and infrastructure updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section section-alt page-section">
+  <div class="container">
+    <span class="eyebrow">About the School</span>
+    <h2>Our story, leadership &amp; facilities</h2>
+    <div class="split" style="margin-top:24px;">
+      <div>
+        <h3>History</h3>
+        <p><span data-school="name">Our school</span> was established to serve the growing families of <span data-school="locality" data-school-fallback="the area">the area</span> and its surrounding estates, offering accessible, quality public education from Pre-Primary through Grade 9.</p>
+        <h3>Leadership</h3>
+        <p>The school is led by the Head Teacher and Deputy Head Teacher, supported by senior teachers heading each academic department, and overseen by the Board of Management and PTA.</p>
+      </div>
+      <div>
+        <h3>Facilities</h3>
+        <ul>
+          <li>21 classrooms across Pre-Primary, Lower and Upper Primary</li>
+          <li>Science &amp; computer laboratory</li>
+          <li>School library and reading corner</li>
+          <li>Multi-purpose hall</li>
+          <li>Sports field and courts</li>
+          <li>Feeding programme kitchen and dining shelter</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid grid-4" style="margin-top:32px;">
+      <div class="card"><span class="tag">Club</span><h4 style="margin:0">Debate &amp; Public Speaking</h4></div>
+      <div class="card"><span class="tag">Club</span><h4 style="margin:0">Football &amp; Athletics</h4></div>
+      <div class="card"><span class="tag">Club</span><h4 style="margin:0">Environment &amp; 4-H</h4></div>
+      <div class="card"><span class="tag">Club</span><h4 style="margin:0">Music &amp; Drama</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="section page-section">
+  <div class="container">
+    <span class="eyebrow">Academics</span>
+    <h2>Curriculum &amp; academic programmes</h2>
+    <div class="split" style="margin-top:24px;">
+      <div>
+        <p>The school follows Kenya's Competency-Based Curriculum (CBC), covering Pre-Primary (PP1–PP2), Lower Primary (Grades 1–3), Upper Primary (Grades 4–6) and Junior School (Grades 7–9), with an emphasis on literacy, numeracy, life skills and talent development alongside academic learning.</p>
+        <h3>Examinations &amp; calendar</h3>
+        <p>Each academic year is divided into three terms, each with continuous assessments, a mid-term exam and an end-of-term exam. National assessments (KPSEA) are sat at the end of Grade 6.</p>
+        <h3>Learning support</h3>
+        <p>Remedial sessions and a designated learning-support teacher are available for learners who need extra guidance in literacy or numeracy.</p>
+      </div>
+      <div class="copybook">
+        <span class="eyebrow">Academic Calendar (sample)</span>
+        <h3 style="margin-top:10px;">Term 2, 2026</h3>
+        <p style="margin-bottom:6px;"><strong>Opening:</strong> 4 May 2026</p>
+        <p style="margin-bottom:6px;"><strong>Mid-term exams:</strong> 8–10 Sept 2026</p>
+        <p style="margin-bottom:6px;"><strong>End-term exams:</strong> 21–25 Sept 2026</p>
+        <p style="margin-bottom:0;"><strong>Closing:</strong> 2 Oct 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section id="fees" class="section section-alt page-section">
+  <div class="container">
+    <span class="eyebrow">Fee Structure</span>
+    <h2>Term 2, 2026 fee structure</h2>
+    <p style="max-width:70ch;">Figures below are indicative category totals per term. This school participates in Free Primary Education (FPE); amounts shown cover optional items such as lunch, activities and learning materials only.</p>
+    <table class="feetable" style="margin-top:16px;">
+      <thead><tr><th>Category</th><th>Pre-Primary</th><th>Lower Primary</th><th>Upper Primary / JS</th></tr></thead>
+      <tbody>
+        <tr><td>Lunch programme</td><td>KES 2,500</td><td>KES 2,500</td><td>KES 2,500</td></tr>
+        <tr><td>Activity &amp; co-curricular fee</td><td>KES 500</td><td>KES 700</td><td>KES 900</td></tr>
+        <tr><td>Learning materials levy</td><td>KES 600</td><td>KES 800</td><td>KES 1,000</td></tr>
+        <tr><td><strong>Indicative total / term</strong></td><td><strong>KES 3,600</strong></td><td><strong>KES 4,000</strong></td><td><strong>KES 4,400</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="grid grid-2" style="margin-top:24px;">
+      <div class="card">
+        <h3>How to pay</h3>
+        <p>Payments are made via M-Pesa Paybill <strong>XXXXXX</strong>, Account: Learner's Admission Number. Bank transfer details are issued at registration. Always confirm official payment channels with the school office.</p>
+      </div>
+      <div class="card">
+        <h3>Deadlines</h3>
+        <p>Fees are due within the first two weeks of each term. A downloadable fee structure document and payment guide are available from the school office on request.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px;font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);">Note: individual learners' balances and payment histories are private and are only available to the relevant parent/guardian through the secure Parent Portal — never published here.</p>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="section page-section">
+  <div class="container">
+    <span class="eyebrow">Admissions</span>
+    <h2>Joining <span data-school="name">our school</span></h2>
+    <div class="split">
+      <div>
+        <h3>Requirements</h3>
+        <ul>
+          <li>Learner's birth certificate</li>
+          <li>Immunisation/clinic card (for Pre-Primary)</li>
+          <li>Report form or transfer letter (for transferring learners)</li>
+          <li>Two passport-size photos</li>
+          <li>Parent/guardian national ID or passport</li>
+        </ul>
+        <h3>Procedure</h3>
+        <ol>
+          <li>Visit or call the school office to check class vacancy.</li>
+          <li>Submit the required documents and completed application form.</li>
+          <li>Attend a brief orientation with the class teacher.</li>
+          <li>Complete registration and receive the admission number.</li>
+        </ol>
+      </div>
+      <div class="copybook">
+        <span class="eyebrow">Express interest</span>
+        <h3 style="margin-top:10px;">Admissions enquiry form</h3>
+        <form id="admission-form">
+          <div class="form-field"><label for="a-name">Parent/Guardian name</label><input id="a-name" required></div>
+          <div class="form-field"><label for="a-child">Child's name</label><input id="a-child" required></div>
+          <div class="form-field"><label for="a-grade">Grade applying for</label>
+            <select id="a-grade"><option>PP1</option><option>PP2</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+          </div>
+          <div class="form-field"><label for="a-phone">Phone number</label><input id="a-phone" type="tel" required></div>
+          <button class="btn sun block" type="submit">Submit Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS & EVENTS -->
+<section id="news" class="section section-alt page-section">
+  <div class="container">
+    <span class="eyebrow">News &amp; Events</span>
+    <h2>School news, sports &amp; community activities</h2>
+    <div class="grid grid-3" style="margin-top:24px;" id="news-grid">
+      <div class="card"><span class="tag">Sports</span><h3>Inter-house athletics trials completed</h3><p>Grades 4–8 competed across track and field events ahead of the Sub-County meet.</p></div>
+      <div class="card"><span class="tag">Community</span><h3>Tree-planting day with 4-H Club</h3><p>Learners and parents planted 60 seedlings along the school perimeter.</p></div>
+      <div class="card"><span class="tag">Academics</span><h3>Grade 6 KPSEA results released</h3><p>Congratulations to our top performers — full results shared via the Parent Portal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section page-section">
+  <div class="container">
+    <span class="eyebrow">Gallery</span>
+    <h2>Life at <span data-school="shortName">our school</span></h2>
+    <div class="grid grid-4" style="margin-top:24px;">
+      <div class="card" style="padding:0;overflow:hidden;"><div style="aspect-ratio:4/3;background:linear-gradient(135deg,var(--forest),var(--forest-dark));display:flex;align-items:center;justify-content:center;color:var(--sun-soft);font-family:var(--mono);font-size:.75rem;">Sports Day 2025</div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="aspect-ratio:4/3;background:linear-gradient(135deg,var(--sun),#DFA700);display:flex;align-items:center;justify-content:center;color:var(--forest-dark);font-family:var(--mono);font-size:.75rem;">Science Fair</div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="aspect-ratio:4/3;background:linear-gradient(135deg,var(--clay),#7d2820);display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:var(--mono);font-size:.75rem;">Music Festival</div></div>
+      <div class="card" style="padding:0;overflow:hidden;"><div style="aspect-ratio:4/3;background:linear-gradient(135deg,var(--forest-dark),var(--ink));display:flex;align-items:center;justify-content:center;color:var(--sun-soft);font-family:var(--mono);font-size:.75rem;">Graduation 2025</div></div>
+    </div>
+    <p style="margin-top:14px;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);">Placeholder gallery blocks — replace with real event photos and organise into dated albums when content is available.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt page-section">
+  <div class="container">
+    <span class="eyebrow">Contact Us</span>
+    <h2>Get in touch</h2>
+    <div class="split">
+      <div>
+        <div class="copybook" style="margin-bottom:16px;">
+          <p style="margin-bottom:6px;" data-school-show="phone" hidden><strong>Phone:</strong> <span data-school="phone"></span></p>
+          <p style="margin-bottom:6px;" data-school-show="email" hidden><strong>Email:</strong> <span data-school="email"></span></p>
+          <p style="margin-bottom:6px;" data-school-show="address" hidden><strong>Location:</strong> <span data-school="address"></span></p>
+          <p style="margin-bottom:6px;"><strong>Postal Address:</strong> P.O. Box XXXXX–00100, Nairobi</p>
+          <p style="margin-bottom:0;"><strong>Office Hours:</strong> Mon–Fri, 7:30 AM – 4:30 PM</p>
+        </div>
+        <div style="aspect-ratio:16/9;border-radius:var(--radius);background:var(--paper-line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);">Map integration placeholder — embed Google Maps location here</div>
+      </div>
+      <div class="copybook">
+        <span class="eyebrow">Send a message</span>
+        <form id="contact-form" style="margin-top:10px;">
+          <div class="form-field"><label for="c-name">Name</label><input id="c-name" required></div>
+          <div class="form-field"><label for="c-email">Email</label><input id="c-email" type="email" required></div>
+          <div class="form-field"><label for="c-msg">Message</label><textarea id="c-msg" rows="4" required></textarea></div>
+          <button class="btn sun block" type="submit">Send Message</button>
+          <p id="contact-status" style="display:none;margin-top:12px;font-family:var(--mono);font-size:.8rem;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:12px;">
+        <span class="brand-mark" data-school="initials">S</span>
+        <span class="brand-text" style="color:var(--paper)"><b data-school="name">Your School Name</b><span style="color:var(--sun-soft)" data-school="motto" data-school-show="motto" hidden></span></span>
+      </div>
+      <p style="opacity:.85;max-width:36ch;">A primary school<span data-school-show="location" hidden> in <span data-school="location"></span></span>, offering CBC education from Pre-Primary to Grade 9.</p>
+    </div>
+    <div><h4>Explore</h4><p><a href="#about">About</a></p><p><a href="#academics">Academics</a></p><p><a href="#admissions">Admissions</a></p><p><a href="#gallery">Gallery</a></p></div>
+    <div><h4>Portals</h4><p><a href="login.html">Parent Login</a></p><p><a href="login.html">Teacher Login</a></p><p><a href="login.html">Admin Login</a></p></div>
+    <div><h4>Contact</h4><p data-school-show="phone" hidden><a data-school-href="tel:{phone}"><span data-school="phone"></span></a></p><p data-school-show="email" hidden><a data-school-href="mailto:{email}"><span data-school="email"></span></a></p><p data-school="location" data-school-show="location" hidden></p></div>
+  </div>
+  <div class="container foot-connect" data-school-connect hidden>
+    <h4>Follow us and chat on WhatsApp</h4>
+    <div class="connect-row" data-school-social></div>
+    <div class="connect-row" data-school-whatsapp></div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© 2026 <span data-school="name">Your School Name</span>. All rights reserved.</span>
+    <span>Prototype build — school license terms to be added before public distribution.</span>
+  </div>
+</footer>
+
+<script src="api.js"></script>
+<script src="branding.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

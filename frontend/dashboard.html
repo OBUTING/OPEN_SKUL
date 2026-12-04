@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-school-title="Portal — {name}">Portal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/theme.css">
+<style>
+  .section-block{display:none;margin-bottom:36px;}
+  .section-block.active-section{display:block;}
+  .section-block h2{margin-bottom:14px;}
+  .inline-form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;}
+  .inline-form .form-field{margin-bottom:0;min-width:160px;}
+  .marks-input{width:80px;padding:6px 8px;border:1.5px solid var(--paper-line);border-radius:6px;font-family:var(--mono);}
+  .att-select{padding:6px 8px;border:1.5px solid var(--paper-line);border-radius:6px;font-family:var(--body);}
+  .empty-state{font-family:var(--mono);font-size:.85rem;color:var(--ink-soft);padding:16px 0;}
+  .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none !important;}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--forest-dark);color:var(--sun-soft);padding:12px 18px;border-radius:8px;font-family:var(--display);font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;}
+  .toast.show{opacity:1;}
+  .toast.error{background:var(--clay);}
+  .loading{font-family:var(--mono);font-size:.85rem;color:var(--ink-soft);padding:24px 0;}
+  .next-class-banner{background:var(--sun);color:var(--forest-dark);border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .next-class-banner .label{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8;}
+  .next-class-banner h3{margin:2px 0 0;}
+  .timetable-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+  .timetable-day h4{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;}
+  .timetable-slot{background:var(--white);border:1px solid var(--paper-line);border-left:4px solid var(--forest);border-radius:6px;padding:8px 10px;margin-bottom:8px;font-size:.85rem;}
+  .timetable-slot .t{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);}
+  @media (max-width:820px){.timetable-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="dash">
+  <aside class="dash-side">
+    <div class="brand" style="margin-bottom:6px;">
+      <span class="brand-mark" data-school="initials">S</span>
+      <span class="brand-text"><b data-school="shortName">School</b><span id="role-label">Loading…</span></span>
+    </div>
+    <p id="user-name" style="font-family:var(--mono);font-size:.72rem;opacity:.8;margin:4px 0 0;"></p>
+    <ul class="dash-nav" id="nav-list"></ul>
+    <p id="view-toggle" style="margin-top:16px;"></p>
+    <p style="margin-top:28px;font-family:var(--mono);font-size:.7rem;opacity:.6;">
+      <a href="index.html">← Public site</a> &nbsp;·&nbsp; <a href="#" id="logout-link">Log out</a>
+    </p>
+  </aside>
+
+  <main class="dash-main">
+    <div class="notice" id="demo-banner">Backend prototype — see backend/README.md for what's fully implemented vs. still to come before real deployment.</div>
+    <div id="panel-root"><div class="loading">Loading your dashboard…</div></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="api.js"></script>
+<script src="branding.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

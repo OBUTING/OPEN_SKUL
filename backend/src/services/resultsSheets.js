@@ -1,0 +1,96 @@
+const { head, text, num, gradeCell, titleRow, table, COLOURS } = require('./xlsx');
+const { CBC_LEVEL_NAMES, levelOf } = require('../utils/grading');
+
+const nairobiNow = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Nairobi', dateStyle: 'medium', timeStyle: 'short' }).format(new Date());
+
+// "Grade 5 Green — 2026 Term 2": what the bold, centred heading of a class's result sheets says.
+const classTermHeading = (r) => `${r.class.name} — ${r.term.name}`;
+
+// Learners as rows; for each subject the term average % and its CBC grade; then total points,
+// average %, mean grade and position. A "Class mean" row closes the sheet.
+function classResultsSheet(r, sheetName = 'Class Results') {
+  const subjects = r.subjects;
+  const header = [head('Pos'), head('Adm No'), head('Learner')];
+  subjects.forEach(s => { header.push(head(`${s.name} %`)); header.push(head(`${s.name} Grade`)); });
+  header.push(head('Total Points'), head('Average %'), head('Mean Grade'));
+
+  const widths = [{ width: 6 }, { width: 16 }, { width: 28 }];
+  subjects.forEach(() => { widths.push({ width: 14 }); widths.push({ width: 11 }); });
+  widths.push({ width: 13 }, { width: 11 }, { width: 12 });
+
+  const data = [titleRow(classTermHeading(r), header.length), header];
+  r.learners.forEach(l => {
+    const row = [num(l.position, '0'), text(l.admission_number), text(l.full_name)];
+    subjects.forEach(s => {
+      const sc = l.scores[s.id];
+      row.push(sc ? num(sc.pct, '0.0') : null, sc ? gradeCell(sc.grade) : null);
+    });
+    row.push(num(l.totalPoints, '0', { fontWeight: 'bold' }), num(l.averagePct, '0.0', { fontWeight: 'bold' }), gradeCell(l.meanGrade));
+    data.push(row);
+  });
+  if (r.learners.length) {
+    data.push([null]);
+    const row = [null, null, text('Class mean', { fontWeight: 'bold' })];
+    subjects.forEach(s => {
+      const m = r.classMeans[s.id];
+      row.push(m ? num(m.pct, '0.0', { fontWeight: 'bold' }) : null, m ? gradeCell(m.grade) : null);
+    });
+    row.push(null, r.classAverage ? num(r.classAverage.pct, '0.0', { fontWeight: 'bold' }) : null, r.classAverage ? gradeCell(r.classAverage.grade) : null);
+    data.push(row);
+  }
+  return { sheet: sheetName, data, columns: widths, stickyRowsCount: 2, stickyColumnsCount: 3, rowCount: r.learners.length };
+}
+
+// Every approved mark behind the grid above, one row per learner per assessment.
+function classMarksDetailSheet(r, sheetName = 'Marks Detail') {
+  const rows = [];
+  r.learners.forEach(l => l.detail.forEach(d => rows.push({
+    learner: l.full_name, adm: l.admission_number, subject: d.subject, assessment: d.assessment,
+    marks: d.marks, out_of: d.out_of, pct: d.pct, grade: d.grade, points: d.points, comment: d.comment,
+  })));
+  return table(sheetName, [
+    { header: 'Learner', key: 'learner', width: 28 }, { header: 'Adm No', key: 'adm', width: 16 },
+    { header: 'Subject', key: 'subject', width: 18 }, { header: 'Assessment', key: 'assessment', width: 24 },
+    { header: 'Marks', key: 'marks', width: 9, type: 'number' }, { header: 'Out of', key: 'out_of', width: 9, type: 'number' },
+    { header: '%', key: 'pct', width: 8, type: 'pct' }, { header: 'Grade', key: 'grade', width: 8, type: 'grade' },
+    { header: 'Points', key: 'points', width: 8, type: 'int' }, { header: 'Teacher comment', key: 'comment', width: 40 },
+  ], rows, { stickyColumns: 1, title: classTermHeading(r) });
+}
+
+function gradingScaleSheet(scale, sheetName = 'Grading Scale') {
+  const rows = [...scale].sort((a, b) => b.min - a.min).map(b => ({
+    grade: b.grade, from: b.min, to: b.max, points: b.points,
+    meaning: [CBC_LEVEL_NAMES[levelOf(b.grade)], b.label].filter(Boolean).join(' — '),
+  }));
+  return table(sheetName, [
+    { header: 'Grade', key: 'grade', width: 9, type: 'grade' }, { header: 'From %', key: 'from', width: 9, type: 'int' },
+    { header: 'To %', key: 'to', width: 9, type: 'int' }, { header: 'Points', key: 'points', width: 9, type: 'int' },
+    { header: 'Meaning', key: 'meaning', width: 46 },
+  ], rows);
+}
+
+// A simple two-column "about this file" sheet.
+function infoSheet(sheetName, pairs, notes = []) {
+  const data = pairs.map(([k, v]) => [text(k, { fontWeight: 'bold' }), text(v)]);
+  if (notes.length) { data.push([]); notes.forEach(n => data.push([text(n, { textColor: COLOURS.note }), null])); }
+  return { sheet: sheetName, data, columns: [{ width: 26 }, { width: 70 }], rowCount: pairs.length };
+}
+
+// Everything the class teacher downloads for one class and term.
+function classWorkbookSheets(r, generatedBy, schoolName = '') {
+  return [
+    classResultsSheet(r),
+    classMarksDetailSheet(r),
+    gradingScaleSheet(r.scale),
+    infoSheet('About', [
+      ['School', schoolName], ['Class', r.class.name], ['Class teacher', r.class.class_teacher_name || '—'],
+      ['Term', r.term.name], ['Learners', String(r.learners.length)], ['Generated', nairobiNow()], ['Generated by', generatedBy],
+    ], [
+      'Only APPROVED results are included — drafts and results awaiting approval do not appear.',
+      'A subject score is the learner’s average % over that subject’s approved assessments this term.',
+      'Position is by average %; learners with equal averages share a position. Points follow the Grading Scale sheet.',
+    ]),
+  ];
+}
+
+module.exports = { classTermHeading, classResultsSheet, classMarksDetailSheet, gradingScaleSheet, infoSheet, classWorkbookSheets, nairobiNow };
