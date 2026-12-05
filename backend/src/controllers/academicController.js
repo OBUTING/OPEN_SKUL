@@ -28,10 +28,11 @@ const listTerms = asyncHandler(async (req, res) => {
 });
 
 const createTerm = asyncHandler(async (req, res) => {
-  const { academicYearId, name, startDate, endDate } = req.body;
+  const { academicYearId, name, startDate, endDate, isCurrent } = req.body;
+  if (isCurrent) await query('UPDATE terms SET is_current = false WHERE is_current = true');
   const { rows } = await query(
-    'INSERT INTO terms (academic_year_id, name, start_date, end_date) VALUES ($1,$2,$3,$4) RETURNING *',
-    [academicYearId, name, startDate, endDate]
+    'INSERT INTO terms (academic_year_id, name, start_date, end_date, is_current) VALUES ($1,$2,$3,$4,$5) RETURNING *',
+    [academicYearId, name, startDate, endDate, !!isCurrent]
   );
   await logAction(req, { action: 'term.create', entityType: 'term', entityId: rows[0].id });
   res.status(201).json({ term: rows[0] });
